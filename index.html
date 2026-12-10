@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTEL Mult Engineering Ltd — Attendance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-wrap">
+        <img src="logo.jpg" alt="CARTEL Mult Engineering Ltd" class="logo">
+      </div>
+      <div class="header-text">
+        <h1>CARTEL Mult • Engineering Ltd</h1>
+        <p class="subtitle">Employee Attendance Tracker</p>
+        <p class="period">Period: 01 November 2026 — 04 April 2027</p>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="mark">Mark Attendance</button>
+      <button class="nav-btn" data-tab="employees">Employees</button>
+      <button class="nav-btn" data-tab="reports">Reports & Export</button>
+    </nav>
+
+    <!-- Dashboard Tab -->
+    <section id="dashboard" class="tab active">
+      <div class="cards">
+        <div class="card">
+          <h3>Total Employees</h3>
+          <p class="big" id="totalEmployees">0</p>
+        </div>
+        <div class="card">
+          <h3>Today's Present</h3>
+          <p class="big" id="todayPresent">0</p>
+        </div>
+        <div class="card">
+          <h3>Today's Absent</h3>
+          <p class="big" id="todayAbsent">0</p>
+        </div>
+        <div class="card">
+          <h3>Records Logged</h3>
+          <p class="big" id="totalRecords">0</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Quick Overview — Last 7 Days</h2>
+        <div id="recentOverview" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Mark Attendance Tab -->
+    <section id="mark" class="tab">
+      <div class="section">
+        <h2>Mark Daily Attendance</h2>
+        <div class="form-row">
+          <label>Date:
+            <input type="date" id="attDate" min="2026-11-01" max="2027-04-04">
+          </label>
+          <button class="btn primary" id="loadDayBtn">Load Day</button>
+        </div>
+        <div id="markForm" class="mark-form"></div>
+        <button class="btn success" id="saveAttBtn" style="display:none;">Save Attendance</button>
+      </div>
+    </section>
+
+    <!-- Employees Tab -->
+    <section id="employees" class="tab">
+      <div class="section">
+        <h2>Manage Employees</h2>
+        <div class="form-row">
+          <input type="text" id="empName" placeholder="Employee full name">
+          <input type="text" id="empRole" placeholder="Role / Position (optional)">
+          <button class="btn primary" id="addEmpBtn">Add Employee</button>
+        </div>
+        <div id="empList" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Reports Tab -->
+    <section id="reports" class="tab">
+      <div class="section">
+        <h2>Attendance Reports</h2>
+        <div class="form-row">
+          <label>From: <input type="date" id="fromDate" min="2026-11-01" max="2027-04-04" value="2026-11-01"></label>
+          <label>To: <input type="date" id="toDate" min="2026-11-01" max="2027-04-04" value="2027-04-04"></label>
+          <button class="btn primary" id="genReportBtn">Generate Report</button>
+          <button class="btn success" id="exportCsvBtn">Export CSV</button>
+        </div>
+        <div id="reportTable" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 CARTEL Mult • Engineering Ltd — Attendance System</p>
+      <p class="note">Data is stored locally in your browser. Export regularly for backup.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
